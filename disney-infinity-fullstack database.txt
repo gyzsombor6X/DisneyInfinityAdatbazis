@@ -1,0 +1,55 @@
+Adatbázis készítése:
+CREATE DATABASE "disney-infinity-fullstack"
+DEFAULT CHARACTER SET "utf8"
+COLLATE "utf8mb4_hungarian_ci";
+
+Táblák:
+CREATE TABLE "character"
+(
+"id" INT NOT_NULL AUTO_INCREMENT,
+"name" VARCHAR(50) NOT_NULL,
+"franchise" VARCHAR(50) NOT_NULL,
+"rarity_id" VARCHAR(50) NOT_NULL,
+"version_id" INT NOT_NULL,
+PRIMARY KEY (id),
+FOREIGN KEY (rarity_id) REFERENCES rarity(id),
+FOREIGN KEY (version_id) REFERENCES version(id)
+);
+CREATE TABLE "playset"
+(
+"id" INT NOT_NULL AUTO_INCREMENT,
+"name" VARCHAR(50) NOT_NULL,
+"version_id" INT NOT_NULL,
+PRIMARY KEY (id),
+FOREIGN KEY (version_id) REFERENCES version(id)
+);
+CREATE TABLE "powerdisk"
+(
+"id" INT NOT_NULL AUTO_INCREMENT,
+"name" VARCHAR(50) NOT_NULL,
+"type_id" VARCHAR(50) NOT_NULL,
+"rarity_id" VARCHAR(50) NOT_NULL,
+"franchise" VARCHAR(50) NOT_NULL,
+"effecttype" VARCHAR(50) NOT_NULL,
+PRIMARY KEY (id),
+FOREIGN KEY (rarity_id) REFERENCES rarity(id),
+FOREIGN KEY (version_id) REFERENCES version(id)
+);
+CREATE TABLE "version"
+(
+"id" INT NOT_NULL AUTO_INCREMENT,
+"name" VARCHAR(50) NOT_NULL,
+PRIMARY KEY (id)
+);
+CREATE TABLE "powerdisk_type"
+(
+"id" INT NOT_NULL AUTO_INCREMENT,
+"name" VARCHAR(50) NOT_NULL,
+PRIMARY KEY (id)
+);
+CREATE TABLE "rarity"
+(
+"id" INT NOT_NULL AUTO_INCREMENT,
+"name" VARCHAR(50) NOT_NULL,
+PRIMARY KEY (id)
+);
